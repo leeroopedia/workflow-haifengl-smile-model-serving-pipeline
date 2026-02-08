@@ -1,0 +1,26 @@
+# Smile Model Serving Pipeline Configuration
+# ------------------------------------------
+# This file configures the inference server that serves trained Smile ML models.
+
+server:
+  host: "0.0.0.0"
+  port: 8080
+  # Number of worker threads for handling requests
+  workers: 4
+
+models:
+  # Path to a directory containing .sml model files, or a single .sml file
+  path: "../model"
+  # Whether to watch the model directory for new models at runtime
+  watch: false
+
+inference:
+  # Maximum batch size for streaming predictions
+  max_batch_size: 1000
+  # Timeout in seconds for a single prediction request
+  timeout: 30
+
+logging:
+  level: "INFO"
+  # Log format: "text" or "json"
+  format: "text"
